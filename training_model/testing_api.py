@@ -1,4 +1,3 @@
-import json
 import requests
 
 input_data = {
@@ -12,10 +11,8 @@ input_data = {
   "Age": 35
 }
 
-url = "http://127.0.0.1:8000/diabetes_prediction"
+url = "http://diabeticprediction.southeastasia.azurecontainer.io:8000/diabetes_prediction"
 
-json_object = json.dumps(input_data)
-
-response = requests.post(url, data=json_object)
+response = requests.post(url, json=input_data)
 
 print(response.text)
